@@ -1,0 +1,220 @@
+{
+	"name": "Configuración de afiliado",
+	"data_base": "sp_affiliate_config",
+	"key": "id",
+	"roles": ["administrator"],
+	"modal":{
+		"size":1,
+		"create": "Crear afiliado",
+		"edit": "Editar afiliado",
+		"delete": "¿Desea eliminar este afiliado?"
+	},
+	"capability": {
+		"create": "Nuevo afiliado",
+		"edit": {
+			"icon": "edit",
+			"name": "Edit"
+		},
+		"other_btns": {
+			"configuracion-general": {
+				"name": "Configuración general",
+				"id": "configuracion-general",
+				"target": "_blank",
+				"url": "../configuracion-general/"
+			}
+		}
+	},
+	"menu": {
+		"active": true,
+		"icon": "star",
+        "menus": [
+            "administracion_admin"
+        ]
+	},
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "badge",
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"base_domain": {
+			"name": "Dominio base",
+			"tipo": 1,
+			"icon": "domain",
+			"db": "VARCHAR(255) DEFAULT 'https://livehdcams.one/'",
+            "default": "https://livehdcams.one/",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": false
+		},
+		"userId": {
+			"name": "userId",
+			"tipo": 1,
+			"default": "",
+			"icon": "person",
+			"db": "VARCHAR(255) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": true
+		},
+		"memberId": {
+			"name": "memberId",
+			"tipo": 1,
+			"default": "",
+			"icon": "account_box",
+			"db": "VARCHAR(255) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": true
+		},
+		"tracking_params": {
+			"name": "Parámetros de seguimiento",
+			"icon": "api",
+			"db": "TEXT DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"link_attributes": {
+			"name": "Atributos del enlace",
+			"icon": "link",
+			"db": "VARCHAR(255) DEFAULT 'nofollow noopener noreferrer'",
+            "default": "nofollow noopener noreferrer",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_1_text": {
+			"name": "Texto botón 1",
+			"icon": "text_ad",
+			"db": "VARCHAR(100) DEFAULT 'Watch Live'",
+            "default": "Watch Live",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": true
+		},
+		"button_1_url_template": {
+			"name": "Plantilla URL botón 1",
+			"icon": "link",
+			"db": "VARCHAR(255) DEFAULT 'https://livehdcams.one/{username}/'",
+            "default": "https://livehdcams.one/{username}/",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": true
+		},
+		"button_1_color": {
+			"name": "Color botón 1",
+			"icon": "colors",
+			"db": "VARCHAR(100) DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_2_text": {
+			"name": "Texto botón 2",
+			"icon": "text_ad",
+			"db": "VARCHAR(100) DEFAULT 'Private Show'",
+            "default": "Private Show",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_2_url_template": {
+			"name": "Plantilla URL botón 2",
+			"icon": "link",
+			"db": "VARCHAR(255) DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_2_color": {
+			"name": "Color botón 2",
+			"icon": "colors",
+			"db": "VARCHAR(100) DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_3_text": {
+			"name": "Texto botón 3",
+			"icon": "text_ad",
+			"db": "VARCHAR(100) DEFAULT 'Join Free'",
+            "default": "Join Free",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_3_url_template": {
+			"name": "Plantilla URL botón 3",
+			"icon": "link",
+			"db": "VARCHAR(255) DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"button_3_color": {
+			"name": "Color botón 3",
+			"icon": "colors",
+			"db": "VARCHAR(100) DEFAULT NULL",
+            "default": "",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		}
+	}
+}

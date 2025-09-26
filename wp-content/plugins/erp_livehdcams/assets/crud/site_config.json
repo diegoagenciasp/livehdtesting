@@ -1,0 +1,72 @@
+{
+	"name": "Configuración del sitio",
+	"data_base": "sp_site_config",
+	"key": "id",
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "tag",
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+        "config_key": {
+            "name": "Clave",
+			"tipo": 1,
+			"icon": "vpn_key",
+			"db": "VARCHAR(100) UNIQUE NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"unik": true
+        },
+        "config_value": {
+            "name": "Valor",
+			"tipo": 1,
+			"icon": "tune",
+			"db": "LONGTEXT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+        },
+		"config_type": {
+			"name": "Tipo",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"text": "Texto",
+				"password": "Contraseña",
+				"number": "Número",
+				"color": "Color",
+				"boolean": "Booleano",
+				"select": "Select",
+				"multiselect": "Multiselect",
+				"textarea": "Textarea",
+				"json": "JSON",
+				"html": "HTML"
+			},
+			"size": 1,
+			"icon": "category",
+			"db": "ENUM('text','password','number','color','boolean','select','multiselect','textarea','json','html') DEFAULT 'text'",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+        "description": {
+            "name": "Descripción",
+			"tipo": 1,
+			"icon": "description",
+			"db": "TEXT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+        }
+	}
+}

@@ -1,0 +1,68 @@
+{
+	"name": "Sidebar Tags",
+	"data_base": "sp_sidebar_tags",
+	"key": "id",
+	"columns": {
+		"order_index": {
+			"name": "Orden",
+			"tipo": 5,
+			"icon": "format_list_bulleted",
+			"db": "INT DEFAULT 0",
+            "default": 0,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": null,
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"id_sidebar": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": null,
+			"db": "bigint(28) NOT NULL",
+			"key":	false,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"id_tag": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": null,
+			"db": "bigint(28) NOT NULL",
+			"key":	false,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+        "anchor_text": {
+            "name": "Texto de ancla",
+			"tipo": 1,
+			"icon": "title",
+			"db": "VARCHAR(100) NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+        },
+        "category": {
+            "name": "Categoría",
+			"tipo": 1,
+			"icon": "title",
+			"db": "VARCHAR(100) NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+        }
+	}
+}

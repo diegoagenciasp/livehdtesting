@@ -1,0 +1,70 @@
+/* ==============================
+   SELECTOR STRIP (fila inferior del header)
+   ============================== */
+.site-header__selectors{width:100%; border-top:1px solid #141414;}
+.selector-container{
+  position:relative; width:100%; background:var(--color-selector-bar);
+  min-height:64px; display:flex; align-items:center;
+}
+.selector-strip{
+  width:100%; margin:0; padding:10px 24px; background:transparent; border:none; border-radius:0;
+  display:flex; align-items:center; gap:24px; overflow-x:auto; min-height:44px;
+}
+
+/* Hamburger dentro del selector (solo móvil por CSS) */
+.selector-container .hamburger{
+  display:none; position:absolute; top:50%; right:24px; transform:translateY(-50%); z-index:10;
+  flex-direction:column; gap:4px; width:44px; height:44px; align-items:center; justify-content:center;
+  background:transparent; border:1px solid #333; border-radius:var(--radius-pill);
+}
+.selector-container .hamburger span{width:20px;height:2px;background:var(--text-on-dark);display:block;}
+
+/* Ítems */
+.selector-item{
+  display:inline-flex; align-items:center; gap:8px; padding:6px 0; background:transparent; border:0; border-radius:0;
+  color:#fff; cursor:pointer; white-space:nowrap;
+}
+.selector-item__icon{width:18px;height:18px;display:inline-block;}
+.selector-item__label{font-family:var(--ff-sora); font-weight:500; font-size:14px; line-height:1; opacity:.95;}
+
+/* Sidebar (versión móvil clonada por JS) */
+.sidebar__selectors{display:none; padding:16px;}
+.sidebar__selectors .selector-item{
+  display:flex; align-items:center; gap:12px; padding:12px 16px; margin-bottom:8px;
+  background:var(--color-selector-bar); border-radius:8px; cursor:pointer; transition:background-color .2s ease; border:none; width:100%; text-align:left; color:#fff;
+}
+.sidebar__selectors .selector-item:hover{background:#2a2a2a;}
+.sidebar__selectors .selector-item.active{background:var(--color-btn-bg); color:#fff;}
+.sidebar__selectors .selector-item__icon{width:20px;height:20px;flex-shrink:0;}
+.sidebar__selectors .selector-item__label{font-size:14px;font-weight:500;}
+
+/* Responsive: móvil muestra hamburger y oculta strip visual */
+@media (max-width:900px){
+  .selector-container{position:sticky; top:0; z-index:70; background:var(--color-selector-bar); padding:10px 16px;}
+  .selector-container .hamburger{display:inline-flex;}
+  .selector-container .hamburger.is-open span:nth-child(1){transform:rotate(45deg) translate(3px,3px);}
+  .selector-container .hamburger.is-open span:nth-child(2){opacity:0; transform:scale(0);}
+  .selector-container .hamburger.is-open span:nth-child(3){transform:rotate(-45deg) translate(5.5px,-5.5px);}
+  .selector-strip{display:none;}
+  .sidebar__selectors{display:block;}
+}
+@media (min-width:901px){
+  .selector-container .hamburger{display:none!important;}
+  .selector-strip{display:flex!important;}
+  .sidebar__selectors{display:none!important;}
+}
+
+/* Escritorio: repartir a lo largo */ 
+@media (min-width:901px){ 
+  .selector-strip{ 
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    gap:16px; 
+    overflow-x:visible; 
+  } 
+  .selector-strip .selector-item{ 
+    flex:1 1 0; 
+    display:flex; align-items:center; justify-content:center; 
+  } 
+}

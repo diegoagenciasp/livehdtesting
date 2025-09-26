@@ -1,0 +1,28 @@
+name: Deploy plugin erp_anonimarte to Dinahosting
+
+on:
+  push:
+    branches:
+      - Anonimarte  # Se ejecuta solo al hacer push en anonimarte
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up SSH with RSA key
+      run: |
+        mkdir -p ~/.ssh
+        echo "${{ secrets.SSH_PRIVATE_KEY_RSA }}" > ~/.ssh/id_rsa
+        chmod 600 ~/.ssh/id_rsa
+        ssh-keyscan -H cryptomatize.com >> ~/.ssh/known_hosts
+
+    - name: Deploy plugin via rsync
+      run: |
+        rsync -az --delete \
+          --exclude='.git' \
+          --exclude='.github' \
+          ./ cryptomatize@cryptomatize.com:~/.ftp-users/anonimarte/wp-content/plugins/admin_panel/

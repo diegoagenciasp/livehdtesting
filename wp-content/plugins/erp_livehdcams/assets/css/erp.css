@@ -1,0 +1,26 @@
+/* Estilos para el sidebar y tags especiales */
+
+/* Reducir el tamaño del botón de editar tag especial */
+.edit-special-tag-btn {
+    padding: 2px 4px !important;
+    min-width: auto !important;
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 14px !important;
+}
+
+.edit-special-tag-btn .material-icons {
+    font-size: 14px !important;
+    line-height: 1 !important;
+}
+
+/* Estilos para los botones de acciones de tags */
+.tag-actions button {
+    margin-left: 4px;
+}
+
+/* Asegurar que el botón se vea bien en el contexto del tag especial */
+.special-tag .tag-actions {
+    display: flex;
+    align-items: center;
+}

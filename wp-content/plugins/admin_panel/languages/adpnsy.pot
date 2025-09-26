@@ -1,0 +1,32 @@
+msgid "Error al decodificar el archivo JSON de este CRUD: "
+msgstr ""
+
+msgid "Acceso denegado."
+msgstr ""
+
+msgid "Recurso no encontrado."
+msgstr ""
+
+msgid "Ya existe un registro con '%s' como '%s'"
+msgstr ""
+
+msgid "Faltan datos para el sistema de usuarios"
+msgstr ""
+
+msgid "El usuario ya existe"
+msgstr ""
+
+msgid "El email ya existe"
+msgstr ""
+
+msgid "enlace"
+msgstr ""
+
+msgid "Lo siento, no se ha podido crear el registro"
+msgstr ""
+
+msgid "Lo siento, no se ha podido editar el registro"
+msgstr ""
+
+msgid "Error al actualizar las imágenes de %s"
+msgstr ""

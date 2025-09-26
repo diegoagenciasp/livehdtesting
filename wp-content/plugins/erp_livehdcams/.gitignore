@@ -1,0 +1,31 @@
+# Archivos de configuración sensibles
+config.php
+*.log
+*.tmp
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dependencias (si usas composer/npm)
+vendor/
+node_modules/
+
+# Archivos de backup
+*.bak
+*.backup
+
+# Archivos temporales de WordPress
+wp-config.php
+.htaccess
+
+# Logs y cache
+error_log
+debug.log
+cache/

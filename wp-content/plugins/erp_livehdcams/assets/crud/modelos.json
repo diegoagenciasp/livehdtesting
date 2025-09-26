@@ -1,0 +1,239 @@
+{
+	"name": "Modelos",
+	"data_base": "sp_models",
+	"key": "id",
+	"roles": ["administrator","subadministrator","user"],
+	"modal":{
+		"size":1,
+		"create": "Crear modelo",
+		"edit": "Editar modelo",
+		"delete": "¿Desea eliminar esta modelo?"
+	},
+	"capability": {
+		"edit": {
+			"icon": "edit",
+			"name": "Edit"
+		},
+		"delete": {
+			"icon": "delete",
+			"name": "Borrar"
+		},
+		"other_btns": [
+			{
+				"name": "Añadir modelo a partir de Scraping",
+				"target": "_self",
+				"url": "#",
+				"id": "btn_add_by_scraping"
+			}
+		],
+		"other": {
+			"tags": {
+				"icon": "tag",
+				"name": "Tags",
+				"type": "js",
+				"data": ["username", "id", "id_stripcash"],
+				"rol": ["administrator"]
+			}
+		}
+	},
+	"menu": {
+		"active": true,
+		"icon": "star",
+        "menus": [
+            "administracion_admin"
+        ]
+	},
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "badge",
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"id_stripcash": {
+			"name": "ID Stripchat",
+			"icon": "tag",
+			"db": "bigint(50) NULL",
+			"tipo": 5,
+			"key":	false,
+			"table": false,
+			"crud": false,
+			"search": true,
+			"required": false
+		},
+		"username": {
+			"name": "Username",
+			"tipo": 1,
+			"default": "",
+			"icon": "person",
+			"db": "varchar(255) NOT NULL DEFAULT ''",
+			"key":	false,
+			"table": true,
+			"crud": false,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": true
+		},
+		"display_name": {
+			"name": "Nombre Visible",
+			"tipo": 1,
+			"default": "",
+			"icon": "person_2",
+			"db": "varchar(255) NOT NULL DEFAULT ''",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": false,
+			"unik": false
+		},
+		"country": {
+			"name": "País",
+			"icon": "flag",
+			"db": "VARCHAR(100) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"languages_names": {
+			"name": "Idiomas que habla (separados por comas)",
+			"icon": "language",
+			"db": "VARCHAR(255) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"outstanding": {
+			"name": "Destacado",
+			"tipo": 8,
+			"default": 2,
+			"option": {},
+			"option_list": "SELECT slug as id, name as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_tags"},
+			"size": 1,
+			"icon": "star",
+			"db": "TEXT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"active": {
+			"name": "Activo",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"0": "No",
+				"1": "Sí"
+			},
+			"option_list": "SELECT id, outstanding as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"size": 1,
+			"icon": "check_circle",
+			"db": "TINYINT(1) NOT NULL DEFAULT 1",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"gender": {
+			"name": "Género",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"girls": "girls",
+				"males": "males",
+				"couples": "couples",
+				"trans": "trans"
+			},
+			"option_list": "SELECT id, gender as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"size": 1,
+			"icon": "transgender",
+			"db": "varchar(255) NOT NULL DEFAULT 'girls'",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"seo_text": {
+			"name": "Texto SEO",
+			"icon": "article",
+			"db": "LONGTEXT NULL",
+			"tipo": 11,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"meta_title": {
+			"name": "Meta Title",
+			"icon": "title",
+			"db": "LONGTEXT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"meta_description": {
+			"name": "Meta Description",
+			"icon": "notes",
+			"db": "TEXT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+
+		"affiliate_url": {
+			"name": "URL Afiliado",
+			"icon": "link",
+			"db": "TEXT NULL",
+			"render_js" : "render_affiliate_url(data, type, row)",
+			"tipo": 0,
+			"key":	false,
+			"table": true,
+			"crud": false,
+			"search": false,
+			"required": false
+		},
+		"state": {
+			"name": "Estado",
+			"tipo": 0,
+			"default": 2,
+			"option": {
+				"online": "online",
+				"offline": "offline",
+				"private": "private",
+				"group": "group"
+			},
+			"option_list": "SELECT id, estado as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"render_js" : "render_state(data, type, row)",
+			"size": 1,
+			"icon": "wifi",
+			"db": "varchar(255) NOT NULL DEFAULT 'offline'",
+			"key":	false,
+			"table": true,
+			"crud": false,
+			"search": false
+		}
+	}
+}

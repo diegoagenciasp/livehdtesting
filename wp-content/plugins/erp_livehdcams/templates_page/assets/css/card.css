@@ -1,0 +1,139 @@
+/* ==============================
+   CARD
+   ============================== */
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:0;
+  background:transparent;
+  display:block;
+  text-decoration:none;
+  color:inherit;
+}
+
+/* Área visual ~348x282 */
+.card__media{
+  position:relative;
+  width:100%;
+  aspect-ratio:348 / 282;
+  background:#111;
+  background-size:cover;
+  background-position:center;
+}
+
+/* Soporte <img> dentro de media */
+.card__media .card__img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* ===== Overlay de info: ocupa toda la card y ancla contenido abajo-izq ===== */
+.card__info{
+  position:absolute;
+  inset:0;                /* ocupa todo el alto/ancho */
+  padding:8px 8px 10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end; /* contenido principal abajo */
+  align-items:flex-start;   /* pegado a la izquierda */
+  pointer-events:none;      /* no bloquea el click del <a> */
+  z-index:2;
+}
+
+/* Texto inferior izq */
+.card__user{
+  margin:0 0 6px 0;
+  font-family:var(--ff-sora);
+  font-weight:700;
+  font-size:18px;
+  line-height:1.1;
+  color:#fff;
+}
+.card__row{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  opacity:.95;
+}
+.card__icon{width:16px; height:16px; display:inline-block;}
+.card__age{
+  font-family:var(--ff-sora);
+  font-weight:600;
+  font-size:12px;
+  color:#fff;
+}
+
+/* Badge "nuevo" (si se usa) */
+.badge--new{
+  position:absolute;
+  top:8px; left:8px;
+  background:var(--color-btn-bg);
+  color:#fff;
+  font-family:var(--ff-sora);
+  font-size:12px;
+  font-weight:700;
+  padding:4px 6px;
+  border-radius:4px;
+  z-index:3;
+  pointer-events:none;
+}
+
+/* ===== Contador de vistas: arriba derecha ===== */
+.card__views{
+  position:absolute;
+  top:8px; right:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-family:var(--ff-sora);
+  font-size:12px;
+  font-weight:600;
+  padding:4px 6px;
+  background:rgba(0,0,0,.35);
+  border-radius:6px;
+  color:#fff;
+  z-index:3;
+  pointer-events:none; /* deja clicable toda la card */
+}
+.card__views .card__icon{width:18px; height:18px; display:inline-block;}
+
+/* (Opcional) Level L1/L2/L3 dentro del contador
+.card__level{font-size:10px; line-height:1; padding:2px 6px; border-radius:4px; border:1px solid rgba(255,255,255,.35); opacity:.95;}
+.level--low{background:rgba(255,255,255,.06);} .level--mid{background:rgba(255,255,255,.12);} .level--high{background:rgba(255,255,255,.18);}
+*/
+
+/* Badge móvil (si lo usas): debajo del contador */
+.badge--mobile{
+  position:absolute;
+  top:34px; right:10px;
+  width:22px; height:22px;
+  display:grid; place-items:center;
+  border-radius:3px;
+  background:rgba(0,0,0,.35);
+  z-index:3;
+  pointer-events:none;
+}
+.badge--mobile .card__icon{width:16px; height:16px; filter:brightness(1.2);}
+
+/* ===== Bandera: abajo derecha ===== */
+.card__flag{
+  position:absolute;
+  right:8px; bottom:8px;
+  width:26px; height:15px;
+  object-fit:cover;
+  box-shadow:0 0 0 1px rgba(255,255,255,.35);
+  z-index:3;
+  pointer-events:none;
+}
+
+/* Responsive */
+@media (max-width: 480px){
+  .card__user{font-size:16px;}
+  .card__views{font-size:11px; padding:3px 5px;}
+  .card__views .card__icon{width:16px; height:16px;}
+  .badge--mobile{top:32px; right:8px; width:20px; height:20px;}
+}

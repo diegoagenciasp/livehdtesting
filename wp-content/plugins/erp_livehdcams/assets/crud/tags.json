@@ -1,0 +1,208 @@
+{
+	"name": "Tags",
+	"data_base": "sp_tags",
+	"key": "id",
+	"roles": ["administrator"],
+	"modal":{
+		"size":1,
+		"create": "Crear tag",
+		"edit": "Editar tag",
+		"delete": "¿Desea eliminar este tag?"
+	},
+	"capability": {
+		"create": "Nuevo tag",
+		"edit": {
+			"icon": "edit",
+			"name": "Edit"
+		},
+		"delete": {
+			"icon": "delete",
+			"name": "Borrar"
+		}
+	},
+	"menu": {
+		"active": true,
+		"icon": "star",
+        "menus": [
+            "administracion_admin"
+        ]
+	},
+	"columns": {
+		"order_index": {
+			"name": "Orden",
+			"tipo": 5,
+			"icon": "format_list_bulleted",
+			"db": "INT DEFAULT 0",
+            "default": 0,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "badge",
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"name": {
+			"name": "Nombre",
+			"tipo": 1,
+			"default": "",
+			"icon": "person",
+			"db": "VARCHAR(100) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": false
+		},
+		"slug": {
+			"name": "Slug de la URL",
+			"tipo": 1,
+			"default": "",
+			"icon": "link",
+			"db": "VARCHAR(100) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": true
+		},
+		"api_parameter": {
+			"name": "Parámetro de la API",
+			"icon": "api",
+			"db": "VARCHAR(100) DEFAULT 'tag'",
+            "default": "tag",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": true
+		},
+		"api_value": {
+			"name": "Tag de la API",
+			"icon": "api",
+			"db": "VARCHAR(100) DEFAULT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": true
+		},
+		"gender": {
+			"name": "Género",
+			"tipo": 3,
+			"default": "girls",
+			"option": {
+				"girls": "Chicas",
+				"males": "Hombres",
+				"couples": "Coupas",
+				"trans": "Transgénero"
+			},
+			"size": 1,
+			"icon": "transgender",
+			"db": "VARCHAR(100) NOT NULL DEFAULT 'girls'",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"active": {
+			"name": "Activo",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"0": "No",
+				"1": "Sí"
+			},
+			"option_list": "SELECT id, outstanding as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"size": 1,
+			"icon": "check_circle",
+			"db": "TINYINT(1) NOT NULL DEFAULT 1",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"meta_title": {
+			"name": "Meta Title",
+			"icon": "title",
+			"db": "VARCHAR(255) DEFAULT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"meta_description": {
+			"name": "Meta Description",
+			"icon": "notes",
+			"db": "TEXT DEFAULT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"h1_title": {
+			"name": "Título H1",
+			"icon": "title",
+			"db": "VARCHAR(255) DEFAULT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"seo_text": {
+			"name": "Texto SEO",
+			"icon": "article",
+			"db": "LONGTEXT DEFAULT NULL",
+			"tipo": 11,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"canonical_url": {
+			"name": "URL Canonical",
+			"icon": "link",
+			"db": "VARCHAR(255) DEFAULT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"icon_svg": {
+			"name": "Icono SVG (URL)",
+			"icon": "image",
+			"db": "VARCHAR(255) DEFAULT NULL",
+			"tipo": 9,
+			"key": false,
+			"table": true,
+			"crud": true,
+			"search": false,
+			"required": false,
+			"attr": { "accept": ".svg,image/svg+xml" },
+			"render_js": "TAG_SVG_PREVIEW(data)"
+		}
+	}
+}

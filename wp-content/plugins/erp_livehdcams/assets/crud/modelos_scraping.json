@@ -1,0 +1,284 @@
+{
+	"name": "Modelos Scraping",
+	"data_base": "sc_models",
+	"key": "id",
+	"roles": ["administrator","subadministrator","user"],
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "badge",
+			"db": "bigint(50) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"id_stripcash": {
+			"name": "ID Stripcash",
+			"icon": "tag",
+			"db": "bigint(50) NULL",
+			"tipo": 5,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"username": {
+			"name": "Username",
+			"tipo": 1,
+			"default": "",
+			"icon": "person",
+			"db": "varchar(255) NOT NULL DEFAULT ''",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": false
+		},
+		"display_name": {
+			"name": "Nombre Visible",
+			"tipo": 1,
+			"default": "",
+			"icon": "person_2",
+			"db": "varchar(255) NOT NULL DEFAULT ''",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": false
+		},
+		"modelsCountry": {
+			"name": "Código de País",
+			"icon": "flag",
+			"db": "VARCHAR(100) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"country": {
+			"name": "País",
+			"icon": "flag",
+			"db": "VARCHAR(100) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"flag": {
+			"name": "URL de Bandera",
+			"icon": "flag_circle",
+			"db": "VARCHAR(100) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"languages": {
+			"name": "Códigos de idiomas que habla (separados por comas)",
+			"icon": "language",
+			"db": "VARCHAR(255) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"languages_names": {
+			"name": "Idiomas que habla (separados por comas)",
+			"icon": "language",
+			"db": "VARCHAR(255) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"age": {
+			"name": "Edad",
+			"icon": "event",
+			"db": "INT(3) NULL",
+			"tipo": 5,
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"interested": {
+			"name": "Intereses del modelo",
+			"icon": "favorite",
+			"db": "VARCHAR(255) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"body_type": {
+			"name": "Tipo de cuerpo del modelo",
+			"icon": "accessibility",
+			"db": "VARCHAR(50) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"details": {
+			"name": "Tipo de cuerpo del modelo",
+			"icon": "details",
+			"db": "TEXT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"ethnicity": {
+			"name": "Etnia",
+			"icon": "diversity_2",
+			"db": "VARCHAR(50) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"hair_color": {
+			"name": "Color Cabello",
+			"icon": "face_3",
+			"db": "VARCHAR(50) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"eye_color": {
+			"name": "Color de ojos",
+			"icon": "visibility",
+			"db": "VARCHAR(50) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"subculture": {
+			"name": "Subcultura",
+			"icon": "diversity_1",
+			"db": "VARCHAR(255) NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"interests": {
+			"name": "Intereses",
+			"icon": "interests",
+			"db": "TEXT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"social_networks": {
+			"name": "Redes sociales",
+			"icon": "share",
+			"db": "TEXT NULL",
+			"tipo": 1,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"gender": {
+			"name": "Género",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"girls": "girls",
+				"males": "males",
+				"couples": "couples",
+				"trans": "trans"
+			},
+			"option_list": "SELECT id, gender as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"size": 1,
+			"icon": "transgender",
+			"db": "varchar(255) NOT NULL DEFAULT 'girls'",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"tags": {
+			"name": "Tags",
+			"icon": "sell",
+			"db": "TEXT NULL",
+			"tipo": 10,
+			"key":	false,
+			"table": false,
+			"crud": true,
+			"search": true,
+			"required": false
+		},
+		"isNew": {
+			"name": "¿Es Nuevo?",
+			"tipo": 2,
+			"default": 2,
+			"option": {
+				"0": "No",
+				"1": "Sí"
+			},			"size": 1,
+			"icon": "verified",
+			"db": "TINYINT(1) NOT NULL DEFAULT 0",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"broadcastMobile": {
+			"name": "¿Transmisión móvil?",
+			"tipo": 2,
+			"default": 2,
+			"option": {
+				"0": "No",
+				"1": "Sí"
+			},
+            "size": 1,
+			"icon": "mobile",
+			"db": "TINYINT(1) NOT NULL DEFAULT 0",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		}
+	}
+}

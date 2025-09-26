@@ -1,0 +1,64 @@
+{
+	"name": "Sidebar",
+	"data_base": "sp_sidebars",
+	"key": "id",
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": null,
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+        "gender": {
+            "name": "Género",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"": "Seleccione un género",
+				"girls": "Chicas",
+				"males": "Chicos",
+				"couples": "Parejas",
+				"trans": "Trans"
+            },
+			"size": 1,
+			"icon": "transgender",
+			"db": "ENUM('girls','males','couples','trans') NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"required": true,
+			"unik": true
+        },
+        "title": {
+            "name": "Titulo",
+			"tipo": 1,
+			"icon": "title",
+			"db": "VARCHAR(100) NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+        },
+		"active": {
+			"name": "Activo",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"0": "Inactivo",
+				"1": "Activo"
+			},
+			"size": 1,
+			"icon": "toggle_on",
+			"db": "TINYINT(1) NOT NULL DEFAULT 1",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		}
+	}
+}

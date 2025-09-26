@@ -1,0 +1,48 @@
+/* ==============================
+   HEADER (fila superior)
+   ============================== */
+.site-header{
+  position:sticky; top:0; z-index:50; display:block;
+  background:var(--color-header); border-bottom:1px solid #141414;
+}
+.site-header__top{
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-6);
+  height:var(--header-h); min-height:var(--header-h);
+  padding-left:var(--space-6); padding-right:var(--space-6);
+}
+.site-header__left,.site-header__right{display:flex; align-items:center; gap:var(--space-4);}
+.brand{display:inline-flex; align-items:center; gap:var(--space-3); color:var(--text-on-dark); text-decoration:none; font-family:var(--ff-sora); font-weight:700;}
+.brand__img{width:198px;height:40px;object-fit:contain;display:block;}
+.brand__name{font-size:18px;line-height:1;}
+.site-header__actions{display:inline-flex; align-items:center; gap:var(--space-3);}
+
+/* Live pill */
+.live-pill{display:inline-flex; align-items:center; gap:var(--space-3);}
+.live-pill__dot{width:8px;height:8px;border-radius:999px;background:#27ae60;box-shadow:0 0 10px #27ae60;}
+.live-pill__text{color:#fff; font-family:var(--ff-sora); font-weight:500; font-size:14px; opacity:.9;}
+.live-pill__label{letter-spacing:.08em;opacity:.9;}
+.live-pill__count{font-weight:700;}
+
+/* Estilos JOIN FREE (visible solo móvil en nuestro setup) */ 
+.btn--join-mobile{ 
+  display:none; 
+  background:var(--color-accent, #E11D2E); 
+  color:#fff; 
+  border:1px solid transparent; 
+  border-radius:999px; 
+  padding:8px 14px; 
+  font-weight:700; 
+} 
+.btn--join-mobile:hover{ filter:brightness(1.06); } 
+
+/* Responsivo pequeño: ocultar Create Free Account & Login, mostrar JOIN FREE */ 
+@media (max-width:426px){ 
+  .site-header__actions .btn--join-mobile{ display:inline-block !important; } 
+  .site-header__actions #btnCta, 
+  .site-header__actions #btnLogin{ display:none !important; } 
+}
+
+/* Ocultar LivePill en móviles <=768px */
+@media (max-width:768px){
+  #livePill{ display:none !important; }
+}

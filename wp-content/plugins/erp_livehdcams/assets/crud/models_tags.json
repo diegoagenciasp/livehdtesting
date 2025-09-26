@@ -1,0 +1,87 @@
+{
+	"name": "Tags de modelos",
+	"data_base": "sp_models_tags",
+	"key": "id",
+	"roles": ["administrator"],
+	"columns": {
+		"id": {
+			"name": "ID",
+			"tipo": 0,
+			"icon": "badge",
+			"db": "bigint(28) AUTO_INCREMENT NOT NULL",
+			"key":	true,
+			"table": false,
+			"crud": false,
+			"search": true
+		},
+		"id_model": {
+			"name": "Nombre",
+			"tipo": 2,
+			"option": {
+				"": "Seleccionar modelo"
+			},
+			"option_list": "SELECT id, username as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"default": "",
+			"icon": "person",
+			"db": "bigint(50) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": false
+		},
+		"slug": {
+			"name": "Slug de la URL",
+			"tipo": 1,
+			"default": "",
+			"icon": "link",
+			"db": "VARCHAR(100) NOT NULL",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true,
+			"size": 1,
+			"required": true,
+			"unik": true
+		},
+		"gender": {
+			"name": "Género",
+			"tipo": 3,
+			"default": "girls",
+			"option": {
+				"girls": "Chicas",
+				"males": "Hombres",
+				"couples": "Coupas",
+				"trans": "Transgénero"
+			},
+			"size": 1,
+			"icon": "transgender",
+			"db": "VARCHAR(100) NOT NULL DEFAULT 'girls'",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		},
+		"active": {
+			"name": "Activo",
+			"tipo": 2,
+			"default": 1,
+			"option": {
+				"0": "No",
+				"1": "Sí"
+			},
+			"option_list": "SELECT id, active as titulo FROM __BD__",
+			"option_list_render": {"__BD__": "sp_models"},
+			"size": 1,
+			"icon": "check_circle",
+			"db": "TINYINT(1) NOT NULL DEFAULT 1",
+			"key":	false,
+			"table": true,
+			"crud": true,
+			"search": true
+		}
+	}
+}
